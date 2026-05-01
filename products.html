@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoBuy Guide – Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #f9faf5; color: #1a2e1a;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    :root {
+      --green-dark:  #1d6f3b;
+      --green-mid:   #2e8b57;
+      --green-light: #d1fae5;
+      --green-pale:  #f0fdf4;
+      --text:        #1a2e1a;
+      --text-muted:  #5a7060;
+      --white:       #ffffff;
+      --border:      #c6e0cc;
+      --radius:      12px;
+      --shadow:      0 4px 24px rgba(30,111,59,.12);
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── Navbar ───────────────────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 8px rgba(0,0,0,.06);
+    }
+    .navbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .navbar-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .navbar-logo-icon {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--green-dark);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .navbar-logo-text { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--green-dark); font-weight: 700; }
+    .navbar-search { flex: 1; max-width: 300px; position: relative; }
+    .navbar-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; opacity: .5; }
+    .navbar-search input {
+      width: 100%; padding: 8px 12px 8px 38px; border: 1px solid var(--border);
+      border-radius: var(--radius); background: #f0fdf4;
+      font-family: 'Nunito', sans-serif; font-size: .875rem; color: var(--text); outline: none;
+    }
+    .navbar-search input:focus { border-color: var(--green-mid); }
+    .navbar-links { display: flex; gap: 4px; }
+    .nav-link {
+      padding: 8px 16px; border-radius: 8px; font-size: .875rem; font-weight: 700;
+      color: var(--text); transition: background .15s, color .15s;
+    }
+    .nav-link:hover { background: #f0fdf4; color: var(--green-dark); }
+    .nav-link.active { background: var(--green-light); color: var(--green-dark); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 4px;
+      padding: 12px 20px 16px; border-top: 1px solid var(--border); background: var(--white);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-search { position: relative; margin-bottom: 8px; }
+    .mobile-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: .5; pointer-events: none; }
+    .mobile-search input {
+      width: 100%; padding: 10px 12px 10px 38px; border: 1px solid var(--border);
+      border-radius: var(--radius); background: var(--green-pale);
+      font-family: 'Nunito', sans-serif; font-size: .875rem; color: var(--text); outline: none;
+    }
+
+    /* ── Page Hero ────────────────────────────────────────── */
+    .page-hero {
+      background: linear-gradient(160deg, #f9faf5 0%, #e8f5e9 100%);
+      padding: 56px 20px; text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-badge {
+      display: inline-block; padding: 4px 16px; border-radius: 100px;
+      background: var(--green-light); color: var(--green-dark);
+      font-size: .7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; margin-bottom: 12px;
+    }
+    .page-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--text); margin-bottom: 10px;
+    }
+    .page-hero p { color: var(--text-muted); max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+    /* ── Sections ─────────────────────────────────────────── */
+    .main { flex: 1; }
+    .section { padding: 64px 20px; }
+    .section-title {
+      font-family: 'DM Serif Display', serif; font-size: 1.8rem;
+      color: var(--text); margin-bottom: 24px;
+    }
+
+    /* ── Form ─────────────────────────────────────────────── */
+    .form-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 28px; max-width: 640px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-size: .85rem; font-weight: 700; color: var(--text); }
+    .form-input, .form-textarea {
+      padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+      background: #f0fdf4; font-family: 'Nunito', sans-serif; font-size: .875rem;
+      color: var(--text); outline: none; transition: border-color .2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--green-mid); }
+    .form-textarea { min-height: 100px; resize: vertical; }
+    .form-group-full { margin-bottom: 16px; }
+    .btn-upload {
+      width: 100%; padding: 12px; border: 2px dashed var(--border);
+      border-radius: var(--radius); background: none;
+      font-family: 'Nunito', sans-serif; font-size: .875rem; font-weight: 700;
+      color: var(--text-muted); cursor: pointer; display: flex;
+      align-items: center; justify-content: center; gap: 8px;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-upload:hover { border-color: var(--green-dark); color: var(--green-dark); }
+    .btn-upload svg { width: 16px; height: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: var(--radius);
+      font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 700;
+      cursor: pointer; border: none; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #1d6f3b, #2e8b57); color: var(--white);
+      width: 100%; justify-content: center;
+      box-shadow: 0 4px 14px rgba(29,111,59,.3);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(29,111,59,.4); }
+
+    /* ── Product Cards ────────────────────────────────────── */
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-img { width: 100%; height: 180px; object-fit: cover; }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 1.05rem; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+    .card-user { font-size: .8rem; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+    .stars { display: flex; gap: 2px; align-items: center; margin-bottom: 12px; }
+    .stars svg { width: 15px; height: 15px; }
+    .star-filled { fill: var(--green-dark); color: var(--green-dark); }
+    .star-empty  { fill: #d8e8d8; color: #d8e8d8; }
+    .stars-label { font-size: .75rem; color: var(--text-muted); margin-left: 4px; }
+    .card-desc { font-size: .875rem; color: var(--text-muted); line-height: 1.6; flex: 1; }
+
+    /* ── Comments ─────────────────────────────────────────── */
+    .comment-toggle {
+      background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Nunito', sans-serif; font-size: .85rem; font-weight: 700;
+      color: var(--green-dark); margin-top: 16px; padding-top: 16px;
+      border-top: 1px solid var(--border); transition: opacity .15s;
+      width: 100%;
+    }
+    .comment-toggle:hover { opacity: .75; }
+    .comment-toggle svg { width: 15px; height: 15px; }
+    .comment-section { margin-top: 12px; display: none; }
+    .comment-section.open { display: block; }
+    .comment {
+      background: #f0fdf4; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
+    }
+    .comment-user { font-size: .75rem; font-weight: 700; color: var(--green-dark); }
+    .comment-text { font-size: .8rem; color: var(--text); margin-top: 2px; }
+    .comment-input-row { display: flex; gap: 8px; margin-top: 8px; }
+    .comment-input {
+      flex: 1; padding: 8px 12px; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--white);
+      font-family: 'Nunito', sans-serif; font-size: .85rem; color: var(--text); outline: none;
+    }
+    .comment-input:focus { border-color: var(--green-mid); }
+    .btn-post {
+      padding: 8px 16px; border: none; border-radius: 8px;
+      background: linear-gradient(135deg, #1d6f3b, #2e8b57); color: #fff;
+      font-family: 'Nunito', sans-serif; font-size: .8rem; font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ── Comparison ───────────────────────────────────────── */
+    .compare-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .compare-head {
+      background: var(--green-light);
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      padding: 18px 0;
+    }
+    .compare-head-cell { text-align: center; padding: 0 16px; }
+    .compare-head-cell:first-child { text-align: left; }
+    .compare-feature-label {
+      font-size: .8rem; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+    .compare-product-name {
+      font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--green-dark);
+    }
+    .compare-product-name.muted { color: var(--text-muted); }
+    .compare-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid var(--border); padding: 14px 0; align-items: center;
+    }
+    .compare-row:nth-child(even) { background: #fafdfb; }
+    .compare-cell { padding: 0 16px; text-align: center; font-size: .875rem; color: var(--text); }
+    .compare-cell:first-child { text-align: left; font-size: .8rem; font-weight: 700; color: var(--text-muted); }
+    .icon-check { color: var(--green-dark); display: flex; justify-content: center; }
+    .icon-check svg { width: 20px; height: 20px; color: var(--green-dark); }
+    .icon-cross { display: flex; justify-content: center; }
+    .icon-cross svg { width: 20px; height: 20px; color: #dc2626; }
+    .compare-reco {
+      background: #f0fdf4; border-top: 1px solid var(--border);
+      padding: 14px 20px; font-size: .875rem; color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .compare-reco strong { color: var(--green-dark); }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    footer {
+      background: linear-gradient(135deg, #1d6f3b, #2e8b57);
+      color: rgba(255,255,255,.85);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 32px; padding: 40px 20px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .footer-brand-icon {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center;
+    }
+    .footer-brand-name { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: #fff; }
+    .footer-tagline { font-size: .85rem; color: rgba(255,255,255,.6); max-width: 260px; }
+    .footer-links-title {
+      font-size: .7rem; font-weight: 700; color: rgba(255,255,255,.5);
+      text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .footer-links a { font-size: .875rem; color: rgba(255,255,255,.75); transition: color .15s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { border-top: 1px solid rgba(255,255,255,.2); text-align: center; padding: 16px 20px; font-size: .75rem; color: rgba(255,255,255,.4); }
+
+    /* ── Divider between sections ─────────────────────────── */
+    .section + .section { border-top: 1px solid var(--border); }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .navbar-search { display: none; }
+      .navbar-links { display: none; }
+      .nav-toggle { display: block; }
+      .form-row { grid-template-columns: 1fr; }
+      .compare-head, .compare-row { grid-template-columns: 1fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────────── -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="home.html" class="navbar-logo">
+        <span class="navbar-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="navbar-logo-text">EcoBuy Guide</span>
+      </a>
+
+      <div class="navbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" placeholder="Search eco products..." />
+      </div>
+
+      <nav class="navbar-links" id="navLinks">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link active">Products</a>
+        <a href="learn.html" class="nav-link">Learn</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <svg id="iconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+          <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg id="iconClose" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" placeholder="Search eco products..." />
+      </div>
+      <a href="home.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link active">Products</a>
+      <a href="learn.html" class="nav-link">Learn</a>
+    </div>
+  </header>
+
+  <!-- ── Page Hero ──────────────────────────────────────────── -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="page-badge">Community Hub</span>
+      <h1>Eco Products</h1>
+      <p>Share your favourite eco-friendly products, read community reviews, and compare sustainable alternatives.</p>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <!-- ── Submit Form ─────────────────────────────────────── -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Submit a Product</h2>
+        <div class="form-card">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" type="text" placeholder="e.g. Jane Smith" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Product Name</label>
+              <input class="form-input" type="text" placeholder="e.g. Bamboo Toothbrush" />
+            </div>
+          </div>
+          <div class="form-group form-group-full">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" placeholder="Tell the community why this product is eco-friendly..."></textarea>
+          </div>
+          <div class="form-group form-group-full">
+            <label class="form-label">Product Image</label>
+            <button class="btn-upload" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+              </svg>
+              Upload Image
+            </button>
+          </div>
+          <button class="btn btn-primary" type="button">Submit Product</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Community Posts ────────────────────────────────── -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Community Posts</h2>
+        <div class="cards-grid">
+
+          <!-- Product 1 -->
+          <div class="card">
+            <img class="card-img" src="https://placehold.co/600x360/d1fae5/166534?text=Beeswax+Wraps" alt="Beeswax Food Wraps" />
+            <div class="card-body">
+              <h3 class="card-title">Beeswax Food Wraps</h3>
+              <p class="card-user">Posted by @green_maya</p>
+              <div class="stars">
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span class="stars-label">Eco Rating</span>
+              </div>
+              <p class="card-desc">A fantastic alternative to single-use plastic wrap. Keeps food fresh naturally and is fully compostable at end of life.</p>
+              <button class="comment-toggle" onclick="toggleComments('c1', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                View Comments (2)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="comment-section" id="c1">
+                <div class="comment">
+                  <p class="comment-user">@eco_james</p>
+                  <p class="comment-text">Absolutely love these! Been using them for 6 months now.</p>
+                </div>
+                <div class="comment">
+                  <p class="comment-user">@sustainablesue</p>
+                  <p class="comment-text">Great find! My whole family switched to these.</p>
+                </div>
+                <div class="comment-input-row">
+                  <input class="comment-input" type="text" placeholder="Add a comment..." />
+                  <button class="btn-post">Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="card">
+            <img class="card-img" src="https://placehold.co/600x360/bbf7d0/166534?text=Stainless+Razor" alt="Refillable Stainless Razor" />
+            <div class="card-body">
+              <h3 class="card-title">Refillable Stainless Razor</h3>
+              <p class="card-user">Posted by @zerowaste_leo</p>
+              <div class="stars">
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-empty"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span class="stars-label">Eco Rating</span>
+              </div>
+              <p class="card-desc">High-quality razor with replaceable blades. Reduces plastic waste significantly compared to disposable razors.</p>
+              <button class="comment-toggle" onclick="toggleComments('c2', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                View Comments (2)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="comment-section" id="c2">
+                <div class="comment">
+                  <p class="comment-user">@minimalmark</p>
+                  <p class="comment-text">Great build quality. Took a week to adjust the technique.</p>
+                </div>
+                <div class="comment">
+                  <p class="comment-user">@plastic_free_pete</p>
+                  <p class="comment-text">Highly recommend! Paid for itself in 3 months.</p>
+                </div>
+                <div class="comment-input-row">
+                  <input class="comment-input" type="text" placeholder="Add a comment..." />
+                  <button class="btn-post">Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="card">
+            <img class="card-img" src="https://placehold.co/600x360/a7f3d0/166534?text=Phone+Case" alt="Compostable Phone Case" />
+            <div class="card-body">
+              <h3 class="card-title">Compostable Phone Case</h3>
+              <p class="card-user">Posted by @earthfirst_nina</p>
+              <div class="stars">
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-empty"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span class="stars-label">Eco Rating</span>
+              </div>
+              <p class="card-desc">Made from plant-based materials, this phone case fully composts within 3 years. Stylish and eco-conscious.</p>
+              <button class="comment-toggle" onclick="toggleComments('c3', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                View Comments (2)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="comment-section" id="c3">
+                <div class="comment">
+                  <p class="comment-user">@techgreen_tara</p>
+                  <p class="comment-text">Looks great and feels surprisingly sturdy.</p>
+                </div>
+                <div class="comment">
+                  <p class="comment-user">@biodegradable_bob</p>
+                  <p class="comment-text">Finally an eco option that doesn't look cheap!</p>
+                </div>
+                <div class="comment-input-row">
+                  <input class="comment-input" type="text" placeholder="Add a comment..." />
+                  <button class="btn-post">Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /cards-grid -->
+      </div>
+    </section>
+
+    <!-- ── Comparison ──────────────────────────────────────── -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Product Comparison</h2>
+        <div class="compare-card">
+          <div class="compare-head">
+            <div class="compare-head-cell"><span class="compare-feature-label">Feature</span></div>
+            <div class="compare-head-cell"><span class="compare-product-name">Bamboo Toothbrush</span></div>
+            <div class="compare-head-cell"><span class="compare-product-name muted">Plastic Toothbrush</span></div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-cell">Eco Rating</div>
+            <div class="compare-cell">
+              <div class="stars" style="justify-content:center">
+                <svg viewBox="0 0 24 24" class="star-filled" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-filled" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+            </div>
+            <div class="compare-cell">
+              <div class="stars" style="justify-content:center">
+                <svg viewBox="0 0 24 24" class="star-filled" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-empty" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-empty" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-empty" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24" class="star-empty" style="width:15px;height:15px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-cell">Recyclability</div>
+            <div class="compare-cell">Fully compostable</div>
+            <div class="compare-cell">Not recyclable</div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-cell">Environmental Impact</div>
+            <div class="compare-cell">Very Low</div>
+            <div class="compare-cell">High</div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-cell">Recommended</div>
+            <div class="compare-cell">
+              <div class="icon-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+            </div>
+            <div class="compare-cell">
+              <div class="icon-cross">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-reco">
+            <strong>Recommendation:</strong> Choose the <strong>Bamboo Toothbrush</strong> — it has a far lower environmental footprint, is fully compostable, and makes a meaningful difference with every use.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">
+            <div class="footer-brand-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </div>
+            <span class="footer-brand-name">EcoBuy Guide</span>
+          </div>
+          <p class="footer-tagline">Community-driven platform for smarter, greener purchasing decisions.</p>
+        </div>
+        <div>
+          <p class="footer-links-title">Links</p>
+          <ul class="footer-links">
+            <li><a href="home.html">About</a></li>
+            <li><a href="home.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">&copy; 2026 EcoBuy Guide. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('mobileMenu');
+    const iconO  = document.getElementById('iconOpen');
+    const iconC  = document.getElementById('iconClose');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      iconO.style.display = open ? 'none'  : 'block';
+      iconC.style.display = open ? 'block' : 'none';
+    });
+
+    // Comment toggle
+    function toggleComments(id, btn) {
+      const section = document.getElementById(id);
+      const isOpen  = section.classList.toggle('open');
+      const chevron = btn.querySelector('.chevron');
+      chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
+      const label = btn.childNodes[2]; // text node
+      // update button text without touching inner SVGs
+      const spans = btn.querySelectorAll('svg');
+      btn.childNodes.forEach(n => {
+        if (n.nodeType === 3) {
+          n.textContent = isOpen ? ' Hide Comments ' : ' View Comments (2) ';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
